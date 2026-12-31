@@ -1,3 +1,3 @@
-- [Decision log](decision-log.md) — reasoning per session; 2026-12-31 chose RANARIA over INVASORES and GLOTÓN
+- [Decision log](decision-log.md) — reasoning per session; RANARIA chosen twice, then a ranked batch of 20 and 4 reserves (2026-12-31)
 - [Demand evidence](demand-evidence.md) — saved scores are not usable yet: likely seed rows and duplicates
 - [Crossing game research](crossing-game-research.md) — sourced classic rules and how RANARIA departs from them
