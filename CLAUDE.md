@@ -51,7 +51,7 @@ No test runner is configured. Verify changes with `npm run build` and `npm run l
 - `app/context/UserContext.tsx` — `useUser()` exposes a nickname stored in `localStorage`, not a real session.
 - `components/Nav.tsx` — shared navigation. `components/games/` — one canvas component per game.
 - `app/globals.css` — design tokens (`--cyan`, `--magenta`, `--pixel`, `--mono`…) and all screen styles. Reuse them before adding new ones.
-- `references/` — original prototypes and game sources to port from. Read-only reference, not part of the app, except `implemented-games.md`, which is kept up to date.
+- `references/` — original prototypes and game sources to port from. Read-only reference, not part of the app, except `implemented-games.md` and `game-suggestions-todo.md`, which are kept up to date.
 
 ### Data model
 
@@ -71,6 +71,8 @@ The best score is derived from `scores`, never stored. Every schema or catalog c
 
 ## Spec Driven Design
 
+If the next game is not decided yet, start with the `game-planner` agent (see Agents).
+
 Features start as a spec in `specs/NN-slug.md`, written in Spanish, with a state: `Borrador` → `Aprobado` → `Implementado`. Only the user approves a spec.
 
 1. `/spec <description>` — write a general spec, or `/add-game <reference folder or description>` for a new game
@@ -86,6 +88,13 @@ Implement what the spec says; anything out of scope goes into a new spec. Read t
 - **`/add-game`** — project skill in `.claude/skills/add-game/`; it only produces the spec, never code.
 
 These three spec skills can only be invoked by the user.
+
+## Agents
+
+- **`game-planner`** — project agent in `.claude/agents/game-planner.md`. It decides which game to add next, or whether a given game fits the platform, using the catalog, the scores in Supabase and web research. It never writes code or specs.
+  - Records every suggestion and its status in `references/game-suggestions-todo.md`. Only the user accepts or rejects a game.
+  - Keeps its memory in `.claude/agent-memory/game-planner/`, committed to the repo. Tell the agent about a decision instead of editing its memory by hand.
+  - Ends with an `/add-game` command that the user runs to write the spec.
 
 ## Connections and tooling
 
